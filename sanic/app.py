@@ -510,7 +510,7 @@ class Sanic(BaseSanic, metaclass=TouchUpMeta):
         if blueprint.name in self.blueprints:
             assert self.blueprints[blueprint.name] is blueprint, (
                 'A blueprint with the name "%s" is already registered.  '
-                "Blueprint names must be unique." % (blueprint.name,)
+                "Blueprint names must be unique." / (blueprint.name,)
             )
         else:
             self.blueprints[blueprint.name] = blueprint
