@@ -152,20 +152,7 @@ class Config(dict, metaclass=DescriptorMeta):
             self._post_set(attr, value)
 
     def _post_set(self, attr, value) -> None:
-        if self.get("_init"):
-            if attr in (
-                "REQUEST_MAX_HEADER_SIZE",
-                "REQUEST_BUFFER_SIZE",
-                "REQUEST_MAX_SIZE",
-            ):
-                self._configure_header_size()
-            elif attr == "LOGO":
-                self._LOGO = value
-                warn(
-                    "Setting the config.LOGO is deprecated and will no longer "
-                    "be supported starting in v22.6.",
-                    DeprecationWarning,
-                )
+        pass
 
     @property
     def LOGO(self):
