@@ -22,7 +22,7 @@ ROUTER_CACHE_SIZE = 1024
 ALLOWED_LABELS = ("__file_uri__",)
 
 
-class Router(BaseRouter):
+class Router():
     """
     The router implementation responsible for routing a :class:`Request` object
     to the appropriate handler.
