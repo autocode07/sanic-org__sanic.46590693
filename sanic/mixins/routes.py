@@ -278,47 +278,6 @@ class RouteMixin:
         )(handler)
         return handler
 
-    # Shorthand method decorators
-    def get(
-        self,
-        uri: str,
-        host: Optional[Union[str, List[str]]] = None,
-        strict_slashes: Optional[bool] = None,
-        version: Optional[Union[int, str, float]] = None,
-        name: Optional[str] = None,
-        ignore_body: bool = True,
-        version_prefix: str = "/v",
-        error_format: Optional[str] = None,
-        **ctx_kwargs,
-    ) -> RouteWrapper:
-        """
-        Add an API URL under the **GET** *HTTP* method
-
-        :param uri: URL to be tagged to **GET** method of *HTTP*
-        :param host: Host IP or FQDN for the service to use
-        :param strict_slashes: Instruct :class:`Sanic` to check if the request
-            URLs need to terminate with a */*
-        :param version: API Version
-        :param name: Unique name that can be used to identify the Route
-        :param version_prefix: URL path that should be before the version
-            value; default: ``/v``
-        :param  ctx_kwargs: Keyword arguments that begin with a ctx_* prefix
-            will be appended to the route context (``route.ctx``)
-        :return: Object decorated with :func:`route` method
-        """
-        return self.route(
-            uri,
-            methods=frozenset({"GET"}),
-            host=host,
-            strict_slashes=strict_slashes,
-            version=version,
-            name=name,
-            ignore_body=ignore_body,
-            version_prefix=version_prefix,
-            error_format=error_format,
-            **ctx_kwargs,
-        )
-
     def post(
         self,
         uri: str,
@@ -580,50 +539,6 @@ class RouteMixin:
             version=version,
             name=name,
             ignore_body=ignore_body,
-            version_prefix=version_prefix,
-            error_format=error_format,
-            **ctx_kwargs,
-        )
-
-    def websocket(
-        self,
-        uri: str,
-        host: Optional[Union[str, List[str]]] = None,
-        strict_slashes: Optional[bool] = None,
-        subprotocols: Optional[List[str]] = None,
-        version: Optional[Union[int, str, float]] = None,
-        name: Optional[str] = None,
-        apply: bool = True,
-        version_prefix: str = "/v",
-        error_format: Optional[str] = None,
-        **ctx_kwargs,
-    ):
-        """
-        Decorate a function to be registered as a websocket route
-
-        :param uri: path of the URL
-        :param host: Host IP or FQDN details
-        :param strict_slashes: If the API endpoint needs to terminate
-                               with a "/" or not
-        :param subprotocols: optional list of str with supported subprotocols
-        :param name: A unique name assigned to the URL so that it can
-                     be used with :func:`url_for`
-        :param version_prefix: URL path that should be before the version
-            value; default: ``/v``
-        :param  ctx_kwargs: Keyword arguments that begin with a ctx_* prefix
-            will be appended to the route context (``route.ctx``)
-        :return: tuple of routes, decorated function
-        """
-        return self.route(
-            uri=uri,
-            host=host,
-            methods=None,
-            strict_slashes=strict_slashes,
-            version=version,
-            name=name,
-            apply=apply,
-            subprotocols=subprotocols,
-            websocket=True,
             version_prefix=version_prefix,
             error_format=error_format,
             **ctx_kwargs,
